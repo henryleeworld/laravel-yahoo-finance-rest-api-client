@@ -10,18 +10,21 @@ class YahooFinanceController extends Controller
     private $yahooFinanceApiClient;
 
     /**
-     * Instantiate a new YahooFinanceController instance.
+     * Create a new controller instance.
      */
     public function __construct()
     {
         $this->yahooFinanceApiClient = ApiClientFactory::createApiClient();
     }
 
+    /**
+     * Display the specified resource.
+     */
     public function show() 
     {
         $stocks = Stock::where('sector', 'Information Technology')->take(10)->get();
         foreach ($stocks as $stock) {
-            echo '股票：' . $stock->symbol . '資料：' . json_encode($this->yahooFinanceApiClient->getQuote($stock->symbol)) . PHP_EOL;
+            echo __('The stock :symbol quote is: ', ['symbol' => $stock->symbol]) . json_encode($this->yahooFinanceApiClient->getQuote($stock->symbol)) . PHP_EOL;
 		}
     }
 }
