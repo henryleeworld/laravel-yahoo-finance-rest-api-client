@@ -2,19 +2,10 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 
+#[Fillable(['symbol', 'name', 'class', 'sector'])]
 class Stock extends Model
 {
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
-    protected $fillable = [
-        'symbol',
-        'name',
-        'class',
-        'sector',
-    ];
 }
